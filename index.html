@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Google Calendar Recruitment</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .header {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .title h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .title p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .toolbar input {
+            width: 320px;
+            max-width: 100%;
+        }
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #ecfdf5;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .item {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 16px;
+            background: #fff;
+        }
+
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-neutral {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .item-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .item-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .error-box {
+            margin-top: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">
+                <h1>Frontend test Google Calendar thật</h1>
+                <p>Tạo, cập nhật, hủy và đồng bộ lại lịch phỏng vấn với backend FastAPI.</p>
+            </div>
+            <div class="card toolbar">
+                <div>
+                    <label for="baseUrl">Base URL backend</label>
+                    <input id="baseUrl" value="http://127.0.0.1:8000" />
+                </div>
+                <button class="btn-secondary" onclick="fetchInterviews()">Tải lại</button>
+            </div>
+        </div>
+
+        <div id="messageBox"></div>
+
+        <div class="grid">
+            <div class="card">
+                <h2 id="formTitle">Tạo lịch phỏng vấn</h2>
+                <form id="interviewForm">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="candidate_name">Họ tên ứng viên</label>
+                            <input id="candidate_name" name="candidate_name" placeholder="Nhập họ tên ứng viên" required />
+                        </div>
+                        <div class="field">
+                            <label for="candidate_email">Email ứng viên</label>
+                            <input id="candidate_email" name="candidate_email" type="email" placeholder="Nhập email ứng viên" />
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="job_title">Vị trí tuyển dụng</label>
+                        <input id="job_title" required />
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="interviewer_name">Tên interviewer</label>
+                            <input id="interviewer_name" name="interviewer_name" />
+                        </div>
+                        <div class="field">
+                            <label for="interviewer_email">Email interviewer</label>
+                            <input id="interviewer_email" name="interviewer_email" type="email" required />
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="hr_name">Tên HR</label>
+                            <input id="hr_name" name="hr_name" value="HR Demo" />
+                        </div>
+                        <div class="field">
+                            <label for="hr_email">Email HR</label>
+                            <input id="hr_email" name="hr_email" type="email" value="hr@gmail.com" required />
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="start_time">Thời gian bắt đầu</label>
+                            <input id="start_time" name="start_time" type="datetime-local" required />
+                        </div>
+                        <div class="field">
+                            <label for="end_time">Thời gian kết thúc</label>
+                            <input id="end_time" name="end_time" type="datetime-local" required />
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="mode">Hình thức</label>
+                            <select id="mode" name="mode">
+                                <option value="ONLINE">ONLINE</option>
+                                <option value="OFFLINE">OFFLINE</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="location">Địa điểm / Link họp</label>
+                            <input id="location" name="location" />
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="note">Ghi chú</label>
+                        <textarea id="note" name="note"></textarea>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">Tạo lịch</button>
+                        <button type="button" class="btn-secondary" onclick="resetForm()">Làm mới form</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Danh sách lịch phỏng vấn</h2>
+                <p class="muted">Dùng để kiểm tra event đã lên Google Calendar, sửa lịch, hủy lịch và retry sync.</p>
+                <div id="list" class="list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let editingId = null;
+
+        function getBaseUrl() {
+            return document.getElementById('baseUrl').value.replace(/\/$/, '');
+        }
+
+        function showMessage(text, type = 'success') {
+            const box = document.getElementById('messageBox');
+            box.innerHTML = `<div class="message ${type}">${text}</div>`;
+        }
+
+        function clearMessage() {
+            document.getElementById('messageBox').innerHTML = '';
+        }
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function toInputValue(date) {
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+        }
+
+        function setDefaultTimes() {
+            const start = new Date();
+            start.setMinutes(start.getMinutes() + 30);
+            start.setSeconds(0);
+            start.setMilliseconds(0);
+            const end = new Date(start);
+            end.setMinutes(end.getMinutes() + 60);
+            document.getElementById('start_time').value = toInputValue(start);
+            document.getElementById('end_time').value = toInputValue(end);
+        }
+
+        function resetForm() {
+            editingId = null;
+            document.getElementById('formTitle').innerText = 'Tạo lịch phỏng vấn';
+            document.getElementById('submitBtn').innerText = 'Tạo lịch';
+            document.getElementById('interviewForm').reset();
+            document.getElementById('hr_name').value = 'HR Demo';
+            document.getElementById('hr_email').value = 'hr@gmail.com';
+            document.getElementById('mode').value = 'ONLINE';
+            setDefaultTimes();
+            clearMessage();
+        }
+
+        function getPayload() {
+            return {
+                candidate_name: document.getElementById('candidate_name').value,
+                candidate_email: document.getElementById('candidate_email').value || null,
+                job_title: document.getElementById('job_title').value,
+                interviewer_name: document.getElementById('interviewer_name').value || null,
+                interviewer_email: document.getElementById('interviewer_email').value,
+                hr_name: document.getElementById('hr_name').value || null,
+                hr_email: document.getElementById('hr_email').value,
+                start_time: document.getElementById('start_time').value,
+                end_time: document.getElementById('end_time').value,
+                mode: document.getElementById('mode').value,
+                location: document.getElementById('location').value || null,
+                note: document.getElementById('note').value || null
+            };
+        }
+
+        function formatDate(value) {
+            if (!value) return '-';
+            try {
+                return new Date(value).toLocaleString('vi-VN');
+            } catch {
+                return value;
+            }
+        }
+
+        function syncBadgeClass(status) {
+            if (status === 'SUCCESS') return 'badge badge-success';
+            if (status === 'FAILED' || status === 'UPDATE_FAILED' || status === 'CANCEL_SYNC_FAILED') return 'badge badge-failed';
+            if (status === 'PENDING_SYNC') return 'badge badge-pending';
+            return 'badge badge-neutral';
+        }
+
+        async function request(url, options = {}) {
+            const response = await fetch(url, options);
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.detail || data.message || `Lỗi ${response.status}`);
+            }
+            return data;
+        }
+
+        async function fetchInterviews() {
+            try {
+                clearMessage();
+                const data = await request(`${getBaseUrl()}/interviews`);
+                renderList(data || []);
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        }
+
+        function renderList(items) {
+            const list = document.getElementById('list');
+            if (!items.length) {
+                list.innerHTML = '<div class="muted">Chưa có lịch phỏng vấn nào.</div>';
+                return;
+            }
+
+            list.innerHTML = items.map(item => `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <div class="item-title">${item.candidate_name} - ${item.job_title}</div>
+              <div class="badges">
+                <span class="${syncBadgeClass(item.sync_status)}">${item.sync_status}</span>
+                <span class="badge badge-neutral">${item.status}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-info">
+            <div><strong>Ứng viên:</strong> ${item.candidate_email || 'Không có email'}</div>
+            <div><strong>Interviewer:</strong> ${(item.interviewer_name || '-') + (item.interviewer_email ? ` (${item.interviewer_email})` : '')}</div>
+            <div><strong>HR:</strong> ${(item.hr_name || '-') + (item.hr_email ? ` (${item.hr_email})` : '')}</div>
+            <div><strong>Hình thức:</strong> ${item.mode || '-'}</div>
+            <div><strong>Bắt đầu:</strong> ${formatDate(item.start_time)}</div>
+            <div><strong>Kết thúc:</strong> ${formatDate(item.end_time)}</div>
+            <div><strong>Địa điểm:</strong> ${item.location || '-'}</div>
+            <div><strong>Google Event ID:</strong> ${item.google_event_id || '-'}</div>
+          </div>
+
+          ${item.note ? `<div><strong>Ghi chú:</strong> ${item.note}</div>` : ''}
+
+          <div class="links">
+            ${item.google_calendar_link ? `<a href="${item.google_calendar_link}" target="_blank">Mở Google Calendar</a>` : ''}
+            ${item.google_meet_link ? `<a href="${item.google_meet_link}" target="_blank">Mở link họp</a>` : ''}
+          </div>
+
+          ${item.last_sync_error ? `<div class="error-box">${item.last_sync_error}</div>` : ''}
+
+          <div class="item-actions">
+            <button class="btn-warning" onclick='editInterview(${JSON.stringify(item).replace(/'/g, "&#39;")})'>Sửa</button>
+            <button class="btn-success" onclick="retrySync(${item.id})">Retry sync</button>
+            <button class="btn-danger" onclick="cancelInterview(${item.id})">Hủy lịch</button>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        function editInterview(item) {
+            editingId = item.id;
+            document.getElementById('formTitle').innerText = `Cập nhật lịch phỏng vấn #${item.id}`;
+            document.getElementById('submitBtn').innerText = 'Lưu cập nhật';
+
+            document.getElementById('candidate_name').value = item.candidate_name || '';
+            document.getElementById('candidate_email').value = item.candidate_email || '';
+            document.getElementById('job_title').value = item.job_title || '';
+            document.getElementById('interviewer_name').value = item.interviewer_name || '';
+            document.getElementById('interviewer_email').value = item.interviewer_email || '';
+            document.getElementById('hr_name').value = item.hr_name || '';
+            document.getElementById('hr_email').value = item.hr_email || '';
+            document.getElementById('start_time').value = item.start_time ? item.start_time.slice(0, 16) : '';
+            document.getElementById('end_time').value = item.end_time ? item.end_time.slice(0, 16) : '';
+            document.getElementById('mode').value = item.mode || 'ONLINE';
+            document.getElementById('location').value = item.location || '';
+            document.getElementById('note').value = item.note || '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function cancelInterview(id) {
+            if (!confirm('Bạn có chắc muốn hủy lịch này không?')) return;
+            try {
+                const data = await request(`${getBaseUrl()}/interviews/${id}`, { method: 'DELETE' });
+                showMessage(data.message || 'Hủy lịch thành công');
+                fetchInterviews();
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        }
+
+        async function retrySync(id) {
+            try {
+                const data = await request(`${getBaseUrl()}/interviews/${id}/retry-sync`, { method: 'POST' });
+                showMessage(data.message || 'Đồng bộ lại thành công');
+                fetchInterviews();
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        }
+
+        document.getElementById('interviewForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            try {
+                const payload = getPayload();
+                const method = editingId ? 'PUT' : 'POST';
+                const url = editingId ? `${getBaseUrl()}/interviews/${editingId}` : `${getBaseUrl()}/interviews`;
+
+                const data = await request(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                showMessage(data.message || (editingId ? 'Cập nhật thành công' : 'Tạo lịch thành công'));
+                resetForm();
+                fetchInterviews();
+            } catch (error) {
+                showMessage(error.message, 'error');
+            }
+        });
+
+        setDefaultTimes();
+        fetchInterviews();
+    </script>
+</body>
+
+</html>
